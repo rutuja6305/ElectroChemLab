@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroChemLab — Theory &amp; Standard Potentials</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="theory">
+
+  <header class="masthead">
+    <a class="brand" href="index.html">
+      <span class="brand-id">ECL</span>
+      <span class="brand-name">ElectroChemLab</span>
+    </a>
+    <nav class="navigation">
+      <a href="index.html"><span class="num">01</span><span>Simulator</span></a>
+      <a href="theory.html" class="active"><span class="num">02</span><span>Theory &amp; Tables</span></a>
+      <a href="applications.html"><span class="num">03</span><span>Applications &amp; Quiz</span></a>
+    </nav>
+  </header>
+
+  <div class="titlebar">
+    <div class="tb-id">
+      <span class="eyebrow">Reference / 02</span>
+      <h1>Theory &amp; Standard Potentials</h1>
+    </div>
+    <p class="tb-desc">Derivation, cell classifications and a searchable reduction-potential table — the physics behind every simulator readout.</p>
+    <div class="tb-meta"><b>DATASET E° / SHE</b><br />298.15 K · 1 M · 1 atm</div>
+  </div>
+
+  <main class="app">
+    <div class="grid theory-grid">
+
+      <section class="panel card">
+        <div class="panel-head"><span class="idx">01</span><h2>Nernst Equation / Derivation</h2></div>
+        <div class="card-body">
+          <p class="lede">Away from standard conditions the cell potential depends on ion activity and temperature:</p>
+          <div class="eq">\[ E_{\text{cell}} = E^{\circ}_{\text{cell}} - \frac{RT}{nF}\ln Q \]</div>
+          <div class="derive">
+            <div class="step"><span class="num">1</span><div class="body"><b>Standard potential.</b> \( E^{\circ}_{\text{cell}} = E^{\circ}_{\text{cathode}} - E^{\circ}_{\text{anode}} \), read from the table below.</div></div>
+            <div class="step"><span class="num">2</span><div class="body"><b>Electron balance.</b> \( n = \operatorname{lcm}(n_{\text{anode}}, n_{\text{cathode}}) \) electrons transferred in the balanced reaction.</div></div>
+            <div class="step"><span class="num">3</span><div class="body"><b>Reaction quotient.</b> \( Q = \dfrac{[\text{Anode ion}]^{\,n/n_a}}{[\text{Cathode ion}]^{\,n/n_c}} \).</div></div>
+            <div class="step"><span class="num">4</span><div class="body"><b>Substitute.</b> \( R = 8.314\ \text{J mol}^{-1}\text{K}^{-1} \), \( T \) in kelvin, \( F = 96485\ \text{C mol}^{-1} \).</div></div>
+            <div class="step"><span class="num">5</span><div class="body"><b>Spontaneity.</b> \( \Delta G = -nFE_{\text{cell}} \). If \( E_{\text{cell}} > 0 \) then \( \Delta G < 0 \): a spontaneous galvanic cell.</div></div>
+          </div>
+          <p class="fine">At 298.15 K, \( \tfrac{RT}{F}\ln 10 \approx 0.05916\ \text{V} \), giving \( E_{\text{cell}} = E^{\circ}_{\text{cell}} - \tfrac{0.05916}{n}\log_{10} Q \).</p>
+        </div>
+      </section>
+
+      <section class="panel card">
+        <div class="panel-head"><span class="idx">02</span><h2>Cell Classifications</h2></div>
+        <div class="card-body">
+          <div class="compare">
+            <div class="cc galv">
+              <h3>Galvanic / Voltaic</h3>
+              <p>A <b>spontaneous</b> redox reaction (\( \Delta G &lt; 0 \)) produces electrical energy. \( E_{\text{cell}} &gt; 0 \). The anode is negative (oxidation), the cathode positive (reduction). Example: a discharging Daniell cell.</p>
+            </div>
+            <div class="cc elec">
+              <h3>Electrolytic</h3>
+              <p>An <b>external supply</b> drives a non-spontaneous reaction (\( \Delta G &gt; 0 \)). The anode is positive, the cathode negative. Example: electroplating, water electrolysis, battery recharging.</p>
+            </div>
+            <div class="cc accent">
+              <h3>Concentration Cell</h3>
+              <p>Both electrodes are the same metal, so \( E^{\circ}_{\text{cell}} = 0 \). Voltage comes purely from the gradient: the dilute side is the anode, the concentrated side the cathode.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="panel card">
+      <div class="panel-head"><span class="idx">03</span><h2>Standard Reduction Potentials · E° · 298.15 K</h2></div>
+      <div class="card-body">
+        <div class="table-tools">
+          <div class="search-box"><input type="text" id="potSearch" placeholder="SEARCH METALS — CU, ZN, FE…" /></div>
+          <div class="filter-chips">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="neg">Negative E°</button>
+            <button class="filter-chip" data-filter="pos">Positive E°</button>
+          </div>
+        </div>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>Metal</th><th>Half-reaction (reduction)</th><th>E° (V)</th><th>Potential</th><th>Engineering note</th></tr></thead>
+            <tbody id="potTable"></tbody>
+            <tbody><tr class="no-row is-hidden" id="potEmpty"><td colspan="5">No metals match this query.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="fine">More negative E° → stronger reducing agent, oxidised preferentially at the anode. More positive E° → reduced preferentially at the cathode.</p>
+      </div>
+    </section>
+
+    <a class="next-btn" href="applications.html">Next: Engineering Applications <span>→</span></a>
+  </main>
+
+  <footer class="foot">ElectroChemLab · Potentials referenced to SHE at 298.15 K · 1 M · 1 atm</footer>
+</body>
+</html>

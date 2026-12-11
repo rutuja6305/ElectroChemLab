@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroChemLab — Galvanic Cell Simulator</title>
+
+  <!-- Space Grotesk headings + IBM Plex Mono telemetry -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX (balanced half-reactions) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Chart.js (Nernst curve) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="simulator">
+
+  <header class="masthead">
+    <a class="brand" href="index.html">
+      <span class="brand-id">ECL</span>
+      <span class="brand-name">ElectroChemLab</span>
+    </a>
+    <nav class="navigation">
+      <a href="index.html" class="active"><span class="num">01</span><span>Simulator</span></a>
+      <a href="theory.html"><span class="num">02</span><span>Theory &amp; Tables</span></a>
+      <a href="applications.html"><span class="num">03</span><span>Applications &amp; Quiz</span></a>
+    </nav>
+  </header>
+
+  <div class="titlebar">
+    <div class="tb-id">
+      <span class="eyebrow">Instrument / 01</span>
+      <h1>Galvanic Cell Simulator</h1>
+    </div>
+    <p class="tb-desc">Select two half-cells, set ion activity and temperature. The Nernst equation drives the cell in real time.</p>
+    <div class="tb-meta"><b>MODEL ECL–01</b><br />SHE REF · 298.15 K</div>
+  </div>
+
+  <main class="app">
+    <div class="grid sim-grid">
+
+      <!-- 01 : controls -->
+      <section class="panel">
+        <div class="panel-head"><span class="idx">01</span><h2>Half-Cell Parameters</h2></div>
+        <div class="body-pad">
+          <div class="field">
+            <label for="leftSel">Left half-cell</label>
+            <select id="leftSel"></select>
+          </div>
+          <div class="field">
+            <label for="rightSel">Right half-cell</label>
+            <select id="rightSel"></select>
+          </div>
+          <div class="field">
+            <label for="concA">Anode ion activity <span class="val" id="concAVal"></span></label>
+            <input type="range" id="concA" min="0" max="1000" step="1" />
+          </div>
+          <div class="field">
+            <label for="concC">Cathode ion activity <span class="val" id="concCVal"></span></label>
+            <input type="range" id="concC" min="0" max="1000" step="1" />
+          </div>
+          <div class="field">
+            <label for="tempRange">Temperature <span class="val" id="tempVal"></span></label>
+            <input type="range" id="tempRange" min="273" max="373" step="0.05" />
+          </div>
+          <div class="field">
+            <label>Presets</label>
+            <div class="presets">
+              <button class="pill" data-preset="daniell">Daniell · Zn–Cu</button>
+              <button class="pill" data-preset="liag">High voltage · Li–Ag</button>
+              <button class="pill" data-preset="concell">Concentration · Cu–Cu</button>
+            </div>
+          </div>
+          <div class="note" id="roleNote"></div>
+        </div>
+      </section>
+
+      <!-- 02 : cell assembly -->
+      <section class="panel stage">
+        <div class="panel-head"><span class="idx">02</span><h2>Cell Assembly / Live Potential</h2><span class="head-tag">ANODE → CATHODE</span></div>
+        <div class="stage-canvas" id="diagram"></div>
+        <div class="banner" id="banner"></div>
+      </section>
+
+      <!-- 03 : telemetry -->
+      <section class="panel">
+        <div class="panel-head"><span class="idx">03</span><h2>Telemetry</h2><span class="head-tag">DC · V</span></div>
+        <div class="results">
+          <div class="metric">
+            <span class="k">Standard E°cell</span>
+            <span class="v"><span id="e0">0.000</span> <span class="u">V</span></span>
+          </div>
+          <div class="metric">
+            <span class="k">Quotient Q</span>
+            <span class="v" id="qval">1.00</span>
+          </div>
+          <div class="metric big">
+            <span class="k">Cell potential Ecell (Nernst)</span>
+            <span class="v"><span id="ecell">0.000</span> <span class="u">V</span></span>
+          </div>
+          <div class="metric">
+            <span class="k">Gibbs energy ΔG = −nFE</span>
+            <span class="v"><span id="dg">0.0</span> <span class="u">kJ/mol</span></span>
+          </div>
+        </div>
+        <div class="badge good" id="badge">Spontaneous · ΔG &lt; 0</div>
+        <div class="chart-head">Nernst curve · Ecell vs log₁₀Q</div>
+        <div class="chart-wrap"><canvas id="nernstChart"></canvas></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="foot">ElectroChemLab · Potentials referenced to SHE at 298.15 K · 1 M · 1 atm</footer>
+</body>
+</html>

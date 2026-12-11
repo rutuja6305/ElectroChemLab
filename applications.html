@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroChemLab — Applications &amp; Self-Test</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="applications">
+
+  <header class="masthead">
+    <a class="brand" href="index.html">
+      <span class="brand-id">ECL</span>
+      <span class="brand-name">ElectroChemLab</span>
+    </a>
+    <nav class="navigation">
+      <a href="index.html"><span class="num">01</span><span>Simulator</span></a>
+      <a href="theory.html"><span class="num">02</span><span>Theory &amp; Tables</span></a>
+      <a href="applications.html" class="active"><span class="num">03</span><span>Applications &amp; Quiz</span></a>
+    </nav>
+  </header>
+
+  <div class="titlebar">
+    <div class="tb-id">
+      <span class="eyebrow">Field notes / 03</span>
+      <h1>Applications &amp; Self-Test</h1>
+    </div>
+    <p class="tb-desc">Three industries where the Nernst equation is decisive — followed by a five-question engineering check.</p>
+    <div class="tb-meta"><b>SET 03 / 05 Q</b><br />ANSWERS + EXPLANATIONS</div>
+  </div>
+
+  <main class="app">
+    <section class="panel card">
+      <div class="panel-head"><span class="idx">01</span><h2>Engineering Case Studies</h2></div>
+      <div class="apps">
+
+        <article class="app-card">
+          <div class="illus">
+            <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" aria-label="Lithium-ion battery pack">
+              <rect x="34" y="30" width="184" height="58" fill="#FFFFFF" stroke="#121212" stroke-width="1.5" />
+              <rect x="218" y="47" width="10" height="24" fill="#121212" />
+              <g stroke="#121212" stroke-width="0.6">
+                <rect x="46" y="41" width="16" height="36" fill="#FF4D00" />
+                <rect x="68" y="41" width="16" height="36" fill="#0057FF" />
+                <rect x="90" y="41" width="16" height="36" fill="#FF4D00" />
+                <rect x="112" y="41" width="16" height="36" fill="#0057FF" />
+                <rect x="134" y="41" width="16" height="36" fill="#EAEAE4" />
+                <rect x="156" y="41" width="16" height="36" fill="#EAEAE4" />
+              </g>
+              <path d="M188 38 L177 60 L186 60 L178 82 L196 56 L187 56 Z" fill="#121212" />
+              <text x="130" y="108" text-anchor="middle" fill="#121212" font-size="12" font-weight="600" font-family="IBM Plex Mono, monospace">LI-ION · 3.7 V / CELL</text>
+            </svg>
+          </div>
+          <span class="tag">Energy Storage</span>
+          <h3>Electric Vehicle Batteries</h3>
+          <p>Lithium-ion packs are thousands of galvanic cells in series and parallel. A cell sits near 3.6–3.7 V because lithium has an extremely negative E° (−3.04 V) paired with a high-potential cathode. The Nernst term explains voltage sag as Q rises: state-of-charge estimation tracks ion activity, not a fixed label. Cell balancing keeps parallel groups at equal Q.</p>
+        </article>
+
+        <article class="app-card">
+          <div class="illus">
+            <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" aria-label="Sacrificial anode on a steel pipeline">
+              <line x1="0" y1="88" x2="260" y2="88" stroke="#D4D4CE" stroke-width="1" />
+              <rect x="20" y="58" width="220" height="20" fill="#FFFFFF" stroke="#121212" stroke-width="1.5" />
+              <rect x="150" y="46" width="24" height="42" fill="#FF4D00" stroke="#121212" stroke-width="1" />
+              <line x1="162" y1="46" x2="162" y2="34" stroke="#121212" stroke-width="1" />
+              <text x="162" y="29" text-anchor="middle" fill="#FF4D00" font-size="12" font-weight="600" font-family="IBM Plex Mono, monospace">Zn ANODE</text>
+              <g fill="#FF4D00">
+                <circle cx="120" cy="68" r="2.5" /><circle cx="136" cy="68" r="2.5" />
+                <circle cx="185" cy="68" r="2.5" /><circle cx="201" cy="68" r="2.5" />
+              </g>
+              <path d="M206 68 L218 68 M214 64 L218 68 L214 72" stroke="#FF4D00" stroke-width="1.5" fill="none" />
+              <text x="70" y="108" text-anchor="middle" fill="#0057FF" font-size="12" font-weight="600" font-family="IBM Plex Mono, monospace">STEEL / CATHODE</text>
+            </svg>
+          </div>
+          <span class="tag">Corrosion Control</span>
+          <h3>Cathodic Protection</h3>
+          <p>Underground pipelines and ship hulls corrode because iron (E° = −0.44 V) is oxidised. Engineers bolt on zinc or magnesium blocks (−0.76 V and −2.37 V). Being more negative, they become the anode and corrode instead of the steel, which is forced to be the cathode and is protected. The potential difference predicts which component corrodes first.</p>
+        </article>
+
+        <article class="app-card">
+          <div class="illus">
+            <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" aria-label="Hydrogen fuel cell">
+              <circle cx="44" cy="56" r="22" fill="#FFFFFF" stroke="#FF4D00" stroke-width="1.5" />
+              <text x="44" y="60" text-anchor="middle" fill="#FF4D00" font-size="16" font-weight="600" font-family="IBM Plex Mono, monospace">H₂</text>
+              <circle cx="216" cy="56" r="22" fill="#FFFFFF" stroke="#0057FF" stroke-width="1.5" />
+              <text x="216" y="60" text-anchor="middle" fill="#0057FF" font-size="16" font-weight="600" font-family="IBM Plex Mono, monospace">O₂</text>
+              <rect x="94" y="34" width="72" height="44" fill="#FFFFFF" stroke="#121212" stroke-width="1.5" />
+              <text x="130" y="61" text-anchor="middle" fill="#121212" font-size="14" font-weight="600" font-family="IBM Plex Mono, monospace">CELL</text>
+              <line x1="66" y1="56" x2="92" y2="56" stroke="#FF4D00" stroke-width="1.5" />
+              <line x1="168" y1="56" x2="192" y2="56" stroke="#0057FF" stroke-width="1.5" />
+              <path d="M130 78 L130 98 M125 94 L130 99 L135 94" stroke="#121212" stroke-width="1.5" fill="none" />
+              <text x="130" y="112" text-anchor="middle" fill="#121212" font-size="12" font-weight="600" font-family="IBM Plex Mono, monospace">H₂O + POWER</text>
+            </svg>
+          </div>
+          <span class="tag">Clean Energy</span>
+          <h3>Hydrogen Fuel Cells</h3>
+          <p>A fuel cell is a galvanic cell that never runs down while H₂ and O₂ are supplied: H₂ is oxidised at the anode, O₂ reduced at the cathode, producing water, electricity and heat. The ideal E°cell is 1.23 V, but the actual voltage is lower and falls with load — a direct consequence of the Nernst term and over-potentials.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="panel card">
+      <div class="panel-head"><span class="idx">02</span><h2>Engineering Self-Test / 05 Questions</h2></div>
+      <div class="card-body">
+        <p class="lede">Answer all five, then check for a score and step-by-step explanations.</p>
+        <div class="quiz" id="quiz"></div>
+      </div>
+    </section>
+
+    <a class="next-btn" href="index.html"><span>←</span> Back to the Simulator</a>
+  </main>
+
+  <footer class="foot">ElectroChemLab · Potentials referenced to SHE at 298.15 K · 1 M · 1 atm</footer>
+</body>
+</html>
